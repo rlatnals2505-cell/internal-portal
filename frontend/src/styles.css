@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/* 다크 모드: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   디자인 시스템 v2 토큰 (docs/decisions/design-system-v2.md 4절, 2026-12-06 확정)
+   - 색은 반드시 아래 의미 토큰으로만 쓴다 (고정 색 금지). 회색 단계(--gray-N)는 토큰 정의용이라 화면 코드에서 직접 쓰지 않는다.
+   - 무채색 바탕 + 딥 네이비 강조 1색. 회사 대표 색이 정해지면 --primary만 바꾼다.
+   - 시스템 상태 색(info·success·warning·danger)과 판정 색(프로젝트 result_codes)은 따로다.
+   - 대비 측정값은 결정 문서 10절. 본문·보조 글자 4.5:1 이상, 입력 경계·차트 색 3:1 이상.
+------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --gray-1: #fbfcfd; --gray-2: #f6f7f9; --gray-3: #eef0f3; --gray-4: #e8ebef;
+  --gray-5: #e2e5ea; --gray-6: #cfd4db; --gray-7: #b6bdc7; --gray-8: #8a939f;
+  --gray-9: #747d89; --gray-10: #5b636e; --gray-11: #3a414a; --gray-12: #16191d;
+
+  --background: var(--gray-2);
+  --surface: #fdfdfe;
+  --surface-raised: #fdfdfe;
+  --muted: var(--gray-3);
+  --border: var(--gray-5);
+  --border-strong: var(--gray-8);   /* 입력·버튼 경계: 카드 위 3:1 이상 (WCAG 1.4.11) */
+  --foreground: var(--gray-12);
+  --muted-foreground: var(--gray-10);
+  --primary: #1f3a5f;               /* 딥 네이비: 주요 버튼·선택 표시·링크에만 */
+  --primary-foreground: #fdfdfe;
+  --primary-subtle: rgb(31 58 95 / 0.08);
+  --ring: var(--primary);
+  --overlay: rgb(22 25 29 / 0.45);
+
+  /* 시스템 상태 (판정 색과 따로) */
+  --info: #2b5c9e;    --info-subtle: rgb(43 92 158 / 0.10);
+  --success: #0e6e7e; --success-subtle: rgb(14 110 126 / 0.10);
+  --warning: #9a5a00; --warning-subtle: rgb(154 90 0 / 0.10);
+  --danger: #b1422b;  --danger-subtle: rgb(177 66 43 / 0.10);
+
+  /* 차트: 축·격자·글자 */
+  --chart-axis: var(--gray-9);
+  --chart-grid: var(--gray-4);
+  --chart-text: var(--gray-11);
+  /* 범례 팔레트: 빨강·초록 계열 제외 (판정 색과 혼동 방지), 색각 이상 고려. 카드 위 3:1 이상 */
+  --chart-1: #3466cc; --chart-2: #c27012; --chart-3: #7650c2; --chart-4: #18929f;
+  --chart-5: #a8861a; --chart-6: #5a6d91; --chart-7: #8a5a2b; --chart-8: #4b5aa3;
+  --chart-9: #b86200; --chart-10: #0e7380; --chart-11: #9440aa; --chart-12: #5d6875;
+  --chart-other: var(--gray-7);
+
+  --shadow-popover: 0 1px 2px rgb(22 25 29 / 0.06), 0 8px 24px rgb(22 25 29 / 0.10);
+  --shadow-dialog: 0 2px 4px rgb(22 25 29 / 0.06), 0 24px 64px rgb(22 25 29 / 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --gray-1: #111316; --gray-2: #181b1f; --gray-3: #1d2025; --gray-4: #1f2328;
+  --gray-5: #2a2e34; --gray-6: #3a3f47; --gray-7: #4b525b; --gray-8: #636b75;
+  --gray-9: #7f8792; --gray-10: #9aa2ad; --gray-11: #c4c9cf; --gray-12: #e8eaed;
+
+  --background: var(--gray-1);
+  --surface: var(--gray-2);
+  --surface-raised: var(--gray-4);
+  --muted: var(--gray-3);
+  --border: var(--gray-5);
+  --border-strong: var(--gray-8);
+  --foreground: var(--gray-12);
+  --muted-foreground: var(--gray-10);
+  --primary: #9db4d6;
+  --primary-foreground: #111316;
+  --primary-subtle: rgb(157 180 214 / 0.18);
+  --ring: var(--primary);
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --info: #82a9e0;    --info-subtle: rgb(130 169 224 / 0.16);
+  --success: #56bcd0; --success-subtle: rgb(86 188 208 / 0.16);
+  --warning: #e0a54c; --warning-subtle: rgb(224 165 76 / 0.16);
+  --danger: #ee8a72;  --danger-subtle: rgb(238 138 114 / 0.16);
+
+  --chart-axis: var(--gray-9);
+  --chart-grid: var(--gray-4);
+  --chart-text: var(--gray-11);
+  --chart-1: #7aa2f7; --chart-2: #f2a54a; --chart-3: #a98be8; --chart-4: #4cc3d9;
+  --chart-5: #e0c25a; --chart-6: #9aabcc; --chart-7: #c89a6a; --chart-8: #8c9be0;
+  --chart-9: #f08f3a; --chart-10: #45b8c8; --chart-11: #c47ad8; --chart-12: #8e9aaa;
+  --chart-other: var(--gray-7);
+
+  --shadow-popover: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.45);
+  --shadow-dialog: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 64px rgb(0 0 0 / 0.55);
+}
+
+/* 간격·밀도 (4.6절). 밀도는 <html data-density="compact">로 바꾼다 (기본 보통 = 행 40px) */
+:root {
+  --section-gap: 24px;
+  --section-gap-lg: 40px;
+  --page-px: 24px;
+  --row-h: 40px;
+  --control-h: 36px;
+  --cell-px: 16px;
+}
+:root[data-density="compact"] {
+  --row-h: 32px;
+  --control-h: 30px;
+  --cell-px: 10px;
+}
+@media (min-width: 1600px) {
+  :root { --page-px: 32px; }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-overlay: var(--overlay);
+  --color-ring: var(--ring);
+  --font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", D2Coding, ui-monospace, monospace;
+  --shadow-popover: var(--shadow-popover);
+  --shadow-dialog: var(--shadow-dialog);
+}
+
+@theme {
+  /* 글자 6단계 (4.5절). 루트 14px. text-xs~text-2xl만 쓴다 (임의 크기 text-[…]는 5단계에서 없앤다) */
+  --text-xs: 12px;   --text-xs--line-height: 16px;
+  --text-sm: 13px;   --text-sm--line-height: 18px;
+  --text-base: 14px; --text-base--line-height: 20px;
+  --text-lg: 16px;   --text-lg--line-height: 24px;
+  --text-xl: 20px;   --text-xl--line-height: 28px;
+  --text-2xl: 28px;  --text-2xl--line-height: 34px;
+
+  /* 모서리 (4.7절): 컨트롤 6px, 카드 8px */
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  /* 그림자는 떠 있는 것(팝오버·대화상자)에만. 옛 shadow-* 클래스도 이 두 값으로 모은다 */
+  --shadow-sm: 0 1px 2px rgb(22 25 29 / 0.06);
+  --shadow: 0 1px 2px rgb(22 25 29 / 0.06), 0 8px 24px rgb(22 25 29 / 0.10);
+  --shadow-md: 0 1px 2px rgb(22 25 29 / 0.06), 0 8px 24px rgb(22 25 29 / 0.10);
+  --shadow-lg: 0 2px 4px rgb(22 25 29 / 0.06), 0 24px 64px rgb(22 25 29 / 0.18);
+  --shadow-xl: 0 2px 4px rgb(22 25 29 / 0.06), 0 24px 64px rgb(22 25 29 / 0.18);
+  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+/* 데이터 화면이라 루트 14px (4.5절) */
+html { font-size: 14px; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 20px;
+  background: var(--background);
+  color: var(--foreground);
+  letter-spacing: -0.005em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+button, a, input, select, textarea { transition: color .15s var(--ease-out), background-color .15s var(--ease-out), border-color .15s var(--ease-out), opacity .15s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ------------------------------------------------------------------
+   공통 부품 클래스. 화면마다 같은 모양을 쓰도록 여기서만 정의한다.
+   7절 3·4단계에서 components/ui/ 부품으로 옮기기 전까지 v2 토큰 위에서 유지한다.
+------------------------------------------------------------------ */
+@layer components {
+  /* 섹션 위 작은 라벨 */
+  .overline { @apply text-xs font-semibold text-primary; }
+  /* 페이지 제목 */
+  .page-title { @apply text-xl font-semibold tracking-[-0.015em]; }
+  /* 입력·선택 상자: 경계는 border-strong (3:1) */
+  .field { @apply rounded-md border border-border-strong bg-surface px-2.5 text-sm text-foreground outline-none
+    placeholder:text-muted-foreground hover:border-muted-foreground focus:border-ring focus:shadow-[0_0_0_3px_var(--primary-subtle)]
+    disabled:opacity-50; height: var(--control-h); }
+  .field-label { @apply text-xs font-medium text-muted-foreground; }
+  /* 버튼: 주요 = 네이비 면, 보조 = 1px 외곽선, 조용한 = 글자만 */
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface px-3.5 text-sm
+    font-medium whitespace-nowrap text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50; height: var(--control-h); }
+  .btn-primary { @apply border-primary bg-primary text-primary-foreground hover:bg-primary/90; }
+  .btn-sm { @apply px-2.5 text-xs; height: calc(var(--control-h) - 8px); }
+  .btn-ghost { @apply inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground;
+    width: var(--control-h); height: var(--control-h); }
+  /* 카드: 면 + 1px 선, 그림자 없음 */
+  .surface { @apply rounded-lg border border-border bg-surface; }
+  /* 데이터 표: 세로선·줄무늬 없음, 가로 1px 선, 머리줄은 보조 면. 행 높이는 밀도 토큰 */
+  .data-table { @apply w-full border-collapse text-sm; }
+  .data-table th { @apply border-b border-border bg-muted text-left align-middle text-xs font-semibold whitespace-nowrap
+    text-muted-foreground; height: calc(var(--row-h) - 4px); padding: 0 var(--cell-px); }
+  .data-table td { @apply border-b border-border align-middle; height: var(--row-h); padding: 0 var(--cell-px); }
+  .data-table tbody tr:last-child td { @apply border-b-0; }
+  .data-table .num { @apply text-right; }
+  .data-table .center { @apply text-center; }
+}
+
+/* .overline은 Tailwind의 text-decoration 유틸리티(overline)와 이름이 같아 글자 위에 선이 그려진다.
+   레이어 밖 규칙이 유틸리티보다 우선하므로 여기서 끈다. */
+.overline { text-decoration-line: none; }

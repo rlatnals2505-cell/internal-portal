@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.import_linter_cache/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+backend/static/
+.DS_Store
+Thumbs.db
+dist-mock/

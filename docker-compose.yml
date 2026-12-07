@@ -1,0 +1,31 @@
+# local 개발용. dev/prod는 사내 클라우드 앱 서비스 + 관리형 PostgreSQL을 쓴다.
+services:
+  db:
+    image: postgres:16   # TODO: 사내 레지스트리 미러 경로
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: portal
+      POSTGRES_DB: portal
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  web:
+    build: { context: ., args: { VITE_ENV: local } }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://portal:portal@db:5432/portal
+    ports: ["8000:8000"]
+    depends_on: [db]
+    profiles: [full]   # 전체 이미지로 확인할 때만: docker compose --profile full up
+
+  worker:
+    build: { context: ., args: { VITE_ENV: local } }
+    command: ["python", "-m", "app.worker.main"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://portal:portal@db:5432/portal
+    depends_on: [db]
+    profiles: [full]
+
+volumes:
+  pgdata:

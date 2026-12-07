@@ -1,0 +1,26 @@
+# 빌드 컨텍스트에서 제외. 특히 node_modules는 PC(Windows/Mac)용 바이너리라
+# Dockerfile의 `COPY frontend/ .`가 컨테이너에서 npm ci로 받은 Linux용 모듈을 덮어쓰면 빌드가 깨진다.
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.import_linter_cache
+**/*.tsbuildinfo
+frontend/dist
+frontend/dist-mock
+backend/static
+
+# 비밀값·로컬 설정
+.env
+.env.*
+!.env.example
+
+# 이미지에 필요 없는 것
+.git
+.gitlab
+docs
+legacy
+**/.DS_Store

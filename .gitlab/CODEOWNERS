@@ -1,0 +1,43 @@
+# 경로별 담당자. TODO: 실제 GitLab 사용자명으로 교체
+# GitLab Premium 이상: 설정 > 저장소 > 보호 브랜치에서 'Code owner approval' 켜기
+# 무료 버전: CI의 codeowners-check가 대신 검사
+
+# core (관리자)
+/backend/app/core/            @admin1 @admin2
+/backend/app/connectors/      @admin1 @admin2
+/backend/app/repositories/    @admin1 @admin2
+/backend/app/worker/          @admin1 @admin2
+/backend/migrations/          @admin1 @admin2
+/frontend/src/components/     @admin1 @admin2
+/frontend/src/lib/            @admin1 @admin2
+/frontend/src/pages/          @admin1 @admin2
+/frontend/src/projects/registry.ts  @admin1 @admin2
+/CLAUDE.md                    @admin1 @admin2
+/.gitlab-ci.yml               @admin1 @admin2
+/Dockerfile                   @admin1 @admin2
+
+# 프로젝트 (담당자 1명)
+/backend/app/projects/change_point/     @owner_change_point
+/frontend/src/projects/change-point/    @owner_change_point
+
+# 자동화 관리 (TODO: 메뉴별 담당자)
+/backend/app/projects/auto_alpha/   @owner_auto_alpha
+/frontend/src/projects/auto-alpha/   @owner_auto_alpha
+/backend/app/projects/auto_beta/   @owner_auto_beta
+/frontend/src/projects/auto-beta/   @owner_auto_beta
+/backend/app/projects/auto_gamma/   @owner_auto_gamma
+/frontend/src/projects/auto-gamma/   @owner_auto_gamma
+
+# 지수 관리 (TODO: 메뉴별 담당자)
+/backend/app/projects/idx_a/   @owner_idx_a
+/frontend/src/projects/idx-a/   @owner_idx_a
+/backend/app/projects/idx_b/   @owner_idx_b
+/frontend/src/projects/idx-b/   @owner_idx_b
+/backend/app/projects/idx_c/   @owner_idx_c
+/frontend/src/projects/idx-c/   @owner_idx_c
+/backend/app/projects/idx_d/   @owner_idx_d
+/frontend/src/projects/idx-d/   @owner_idx_d
+/backend/app/projects/idx_e/   @owner_idx_e
+/frontend/src/projects/idx-e/   @owner_idx_e
+/backend/app/projects/idx_f/   @owner_idx_f
+/frontend/src/projects/idx-f/   @owner_idx_f

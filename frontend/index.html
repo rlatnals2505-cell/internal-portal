@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>사내 판정 포털</title>
+    <script>
+      // 첫 화면 깜빡임 방지: 저장된 테마를 렌더링 전에 적용 (서버 설정은 로그인 후 동기화)
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || "light";
+          var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+          var d = localStorage.getItem("density");
+          document.documentElement.setAttribute("data-density", d === "compact" ? "compact" : "comfortable");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
